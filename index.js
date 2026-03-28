@@ -1,3 +1,4 @@
+///1
 const user = {
     name: 'Sofiia',
     age: 17,
@@ -13,7 +14,7 @@ for (const key of Object.keys(user)) {
   console.log(`${key}: ${user[key]}`)
 }
 
-
+///2
 const laptop = {
   brand: "Apple",
   model: "MacBook Air",
@@ -24,8 +25,12 @@ const laptop = {
   colors: ["Space Gray", "Silver", "Midnight"]
 };
 
-console.log((Object.keys(laptop)).length);
+function countProps(obj) {
+    return Object.keys(obj).length
+}
+console.log(countProps(laptop));
 
+///3
 const efficiency = {
     Alex: 3,
     Rob: 5,
@@ -36,17 +41,20 @@ const efficiency = {
 
 
 function findBestEmployee(employees) {
-    let max =0
-    for (const value of Object.values(efficiency)) {
+    let max = 0
+    let bestEmployee
+    for (const [name, value] of Object.entries(employees)) {
         if (value > max) {
-            max= value
+            max=value
+            bestEmployee = name
         }
     }
-    return max
+    return bestEmployee
 }
 
 console.log(findBestEmployee(efficiency));
 
+///4
 const salary = {
     Alex: 1000,
     Rob: 1300,
@@ -57,7 +65,7 @@ const salary = {
 
 function countTotalSalary(employees) {
     let total = 0
-    for (const value of Object.values(salary)) {
+    for (const value of Object.values(employees)) {
         total+=value
     }
     return total
@@ -65,6 +73,7 @@ function countTotalSalary(employees) {
 
 console.log(countTotalSalary(salary));
 
+///5
 const movies = [
   { title: "Інтерстеллар", genre: "Sci-Fi", rating: 8.7, year: 2014 },
   { title: "Початок", genre: "Action", rating: 8.8, year: 2010 },
@@ -82,6 +91,7 @@ function getAllPropValues(arr, prop) {
 
 console.log(getAllPropValues(movies, 'title'));
 
+///6
 const products = [
     { name: "apple", price: 30, quantity: 12 },
     { name: "kiwi", price: 50, quantity: 8 },
